@@ -47,10 +47,7 @@ export default function Pricing() {
         "Analytics básico",
         "Soporte prioritario",
       ],
-      notIncluded: [
-        "Preparación entrevistas",
-        "Coach personal IA",
-      ],
+      notIncluded: ["Preparación entrevistas", "Coach personal IA"],
       cta: "Empezar prueba gratis",
       popular: true,
       gradient: "from-primary-500 to-accent-500",
@@ -81,7 +78,10 @@ export default function Pricing() {
   ];
 
   return (
-    <section ref={ref} className="py-20 bg-gradient-to-b from-neutral-50 to-white">
+    <section
+      ref={ref}
+      className="py-20 bg-gradient-to-b from-neutral-50 to-white"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center mb-12">
@@ -159,28 +159,30 @@ export default function Pricing() {
                 </div>
               )}
 
-              <div className={`h-full bg-white rounded-2xl ${
-                plan.popular ? "border-2 border-primary-300 shadow-xl" : "border border-neutral-200"
-              } p-8 hover:shadow-xl transition-shadow duration-300`}>
+              <div
+                className={`h-full bg-white rounded-2xl ${
+                  plan.popular
+                    ? "border-2 border-primary-300 shadow-xl"
+                    : "border border-neutral-200"
+                } p-8 hover:shadow-xl transition-shadow duration-300`}
+              >
                 {/* Plan name */}
                 <h3 className="text-2xl font-bold text-neutral-900 mb-2">
                   {plan.name}
                 </h3>
-                
+
                 {/* Description */}
-                <p className="text-neutral-600 mb-6">
-                  {plan.description}
-                </p>
+                <p className="text-neutral-600 mb-6">{plan.description}</p>
 
                 {/* Price */}
                 <div className="mb-6">
                   <div className="flex items-baseline">
-                    <span className={`text-5xl font-bold bg-gradient-to-r ${plan.gradient} bg-clip-text text-transparent`}>
+                    <span
+                      className={`text-5xl font-bold bg-gradient-to-r ${plan.gradient} bg-clip-text text-transparent`}
+                    >
                       {plan.price}
                     </span>
-                    <span className="text-neutral-600 ml-2">
-                      {plan.period}
-                    </span>
+                    <span className="text-neutral-600 ml-2">{plan.period}</span>
                   </div>
                   {plan.savings && (
                     <p className="text-sm text-green-600 font-medium mt-1">
@@ -190,11 +192,13 @@ export default function Pricing() {
                 </div>
 
                 {/* CTA Button */}
-                <button className={`w-full py-3 px-6 rounded-xl font-semibold transition-all duration-200 mb-8 ${
-                  plan.popular
-                    ? "bg-gradient-to-r from-primary-500 to-accent-500 text-white hover:shadow-lg transform hover:-translate-y-0.5"
-                    : "bg-neutral-100 text-neutral-700 hover:bg-neutral-200"
-                }`}>
+                <button
+                  className={`w-full py-3 px-6 rounded-xl font-semibold transition-all duration-200 mb-8 ${
+                    plan.popular
+                      ? "bg-gradient-to-r from-primary-500 to-accent-500 text-white hover:shadow-lg transform hover:-translate-y-0.5"
+                      : "bg-neutral-100 text-neutral-700 hover:bg-neutral-200"
+                  }`}
+                >
                   {plan.cta}
                 </button>
 
@@ -202,19 +206,42 @@ export default function Pricing() {
                 <div className="space-y-3">
                   {plan.features.map((feature, idx) => (
                     <div key={idx} className="flex items-start gap-3">
-                      <svg className="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
-                        <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                      <svg
+                        className="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                      >
+                        <path
+                          fillRule="evenodd"
+                          d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                          clipRule="evenodd"
+                        />
                       </svg>
-                      <span className="text-sm text-neutral-700">{feature}</span>
+                      <span className="text-sm text-neutral-700">
+                        {feature}
+                      </span>
                     </div>
                   ))}
-                  
+
                   {plan.notIncluded.map((feature, idx) => (
-                    <div key={idx} className="flex items-start gap-3 opacity-50">
-                      <svg className="w-5 h-5 text-neutral-400 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
-                        <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clipRule="evenodd" />
+                    <div
+                      key={idx}
+                      className="flex items-start gap-3 opacity-50"
+                    >
+                      <svg
+                        className="w-5 h-5 text-neutral-400 flex-shrink-0 mt-0.5"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                      >
+                        <path
+                          fillRule="evenodd"
+                          d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z"
+                          clipRule="evenodd"
+                        />
                       </svg>
-                      <span className="text-sm text-neutral-500 line-through">{feature}</span>
+                      <span className="text-sm text-neutral-500 line-through">
+                        {feature}
+                      </span>
                     </div>
                   ))}
                 </div>
@@ -230,7 +257,7 @@ export default function Pricing() {
           transition={{ duration: 0.5, delay: 0.7 }}
           className="mt-12 text-center"
         >
-          <div className="inline-flex items-center gap-3 px-6 py-3 bg-green-50 border border-green-200 rounded-xl">
+          {/* <div className="inline-flex items-center gap-3 px-6 py-3 bg-green-50 border border-green-200 rounded-xl">
             <svg className="w-6 h-6 text-green-600" fill="currentColor" viewBox="0 0 20 20">
               <path fillRule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
             </svg>
@@ -238,7 +265,7 @@ export default function Pricing() {
               <p className="font-semibold text-green-900">Garantía de 30 días</p>
               <p className="text-sm text-green-700">Si no consigues entrevistas, te devolvemos tu dinero</p>
             </div>
-          </div>
+          </div> */}
         </motion.div>
       </div>
     </section>

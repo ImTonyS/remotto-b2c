@@ -14,10 +14,21 @@ export default function HowItWorks() {
     {
       number: "01",
       title: "Sube tu CV o empieza desde cero",
-      description: "Arrastra tu CV actual o crea uno nuevo con nuestra IA. Analizamos tu experiencia en segundos.",
+      description:
+        "Arrastra tu CV actual o crea uno nuevo con nuestra IA. Analizamos tu experiencia en segundos.",
       icon: (
-        <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+        <svg
+          className="w-8 h-8"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth={1.5}
+            d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"
+          />
         </svg>
       ),
       color: "from-primary-500 to-accent-500",
@@ -25,10 +36,21 @@ export default function HowItWorks() {
     {
       number: "02",
       title: "IA encuentra trabajos perfectos",
-      description: "Nuestro algoritmo analiza miles de vacantes y encuentra las que mejor se ajustan a tu perfil.",
+      description:
+        "Nuestro algoritmo analiza miles de vacantes y encuentra las que mejor se ajustan a tu perfil.",
       icon: (
-        <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+        <svg
+          className="w-8 h-8"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth={1.5}
+            d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+          />
         </svg>
       ),
       color: "from-accent-500 to-electric-600",
@@ -36,25 +58,36 @@ export default function HowItWorks() {
     {
       number: "03",
       title: "Optimización automática de CV",
-      description: "Adaptamos tu CV para cada vacante, usando las palabras clave correctas para pasar los filtros ATS.",
+      description:
+        "Adaptamos tu CV para cada vacante, usando las palabras clave correctas para pasar los filtros ATS.",
       icon: (
-        <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z" />
+        <svg
+          className="w-8 h-8"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth={1.5}
+            d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z"
+          />
         </svg>
       ),
       color: "from-electric-600 to-primary-500",
     },
-    {
-      number: "04",
-      title: "Aplicamos mientras duermes",
-      description: "Aplicamos automáticamente a los trabajos que elijas. Tú solo espera las llamadas para entrevistas.",
-      icon: (
-        <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-        </svg>
-      ),
-      color: "from-primary-500 to-electric-600",
-    },
+    // {
+    //   number: "04",
+    //   title: "Aplicamos mientras duermes",
+    //   description: "Aplicamos automáticamente a los trabajos que elijas. Tú solo espera las llamadas para entrevistas.",
+    //   icon: (
+    //     <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    //       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+    //     </svg>
+    //   ),
+    //   color: "from-primary-500 to-electric-600",
+    // },
   ];
 
   return (
@@ -80,7 +113,7 @@ export default function HowItWorks() {
             transition={{ duration: 0.5, delay: 0.1 }}
             className="text-lg text-neutral-600 max-w-2xl mx-auto"
           >
-            4 simples pasos que transformarán tu búsqueda de empleo
+            3 simples pasos que transformarán tu búsqueda de empleo
           </motion.p>
         </div>
 
@@ -102,10 +135,14 @@ export default function HowItWorks() {
               >
                 {/* Content */}
                 <div className="flex-1 text-center lg:text-left">
-                  <div className={`inline-flex items-center gap-4 mb-4 ${
-                    index % 2 !== 0 ? "lg:flex-row-reverse" : ""
-                  }`}>
-                    <span className={`text-6xl font-bold bg-gradient-to-r ${step.color} bg-clip-text text-transparent`}>
+                  <div
+                    className={`inline-flex items-center gap-4 mb-4 ${
+                      index % 2 !== 0 ? "lg:flex-row-reverse" : ""
+                    }`}
+                  >
+                    <span
+                      className={`text-6xl font-bold bg-gradient-to-r ${step.color} bg-clip-text text-transparent`}
+                    >
                       {step.number}
                     </span>
                   </div>
@@ -119,15 +156,21 @@ export default function HowItWorks() {
 
                 {/* Icon circle */}
                 <div className="relative">
-                  <div className={`w-24 h-24 rounded-full bg-gradient-to-r ${step.color} p-0.5`}>
+                  <div
+                    className={`w-24 h-24 rounded-full bg-gradient-to-r ${step.color} p-0.5`}
+                  >
                     <div className="w-full h-full rounded-full bg-white flex items-center justify-center">
-                      <div className={`bg-gradient-to-r ${step.color} bg-clip-text text-transparent`}>
+                      <div
+                        className={`bg-gradient-to-r ${step.color} bg-clip-text text-transparent`}
+                      >
                         {step.icon}
                       </div>
                     </div>
                   </div>
                   {/* Glow effect */}
-                  <div className={`absolute inset-0 rounded-full bg-gradient-to-r ${step.color} blur-xl opacity-20`} />
+                  <div
+                    className={`absolute inset-0 rounded-full bg-gradient-to-r ${step.color} blur-xl opacity-20`}
+                  />
                 </div>
 
                 {/* Placeholder for balance */}

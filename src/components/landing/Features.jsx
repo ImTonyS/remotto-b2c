@@ -1,181 +1,76 @@
 "use client";
-
+import React from "react";
 import { motion } from "framer-motion";
-import { useInView } from "framer-motion";
-import { useRef, useState } from "react";
 
-export default function Features() {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true });
-
-  const features = [
-    {
-      title: "Attract - CRM",
-      subtitle:
-        "Easily find talented candidates with AI ML-driven search and candidate matching tools.",
-      icon: "👥",
-      color: "from-blue-400 to-blue-600",
-      bgColor: "bg-blue-100",
-      iconBg: "bg-blue-500",
-    },
-    {
-      title: "Convert - Experience",
-      subtitle:
-        "Streamline your hiring process with seamless experience for both candidates and teams.",
-      icon: "⚡",
-      color: "from-pink-400 to-pink-600",
-      bgColor: "bg-pink-100",
-      iconBg: "bg-pink-500",
-    },
-    {
-      title: "Manage - ATS",
-      subtitle:
-        "Organize and track all your candidates with powerful applicant tracking tools.",
-      icon: "📊",
-      color: "from-orange-400 to-orange-600",
-      bgColor: "bg-orange-100",
-      iconBg: "bg-orange-500",
-    },
-  ];
-
+export const Features = () => {
   return (
-    <section
-      ref={ref}
-      className="py-20 bg-gradient-to-br from-gray-50 to-white"
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="mb-16">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-100 text-primary-700 text-sm font-medium mb-6"
-          >
-            <span className="w-2 h-2 bg-primary-500 rounded-full"></span>
-            Featured Features
-          </motion.div>
-
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-4xl sm:text-5xl font-bold text-neutral-900 mb-4 max-w-2xl"
-          >
-            Empower your hiring: explore{" "}
-            <span className="bg-gradient-to-r from-primary-500 to-accent-500 bg-clip-text text-transparent">
-              all-in-one
-            </span>{" "}
-            platform.
-          </motion.h2>
-
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="text-lg text-neutral-600 max-w-2xl mb-8"
-          >
-            We make hiring simple by providing modern core technologies
-            specifically designed to make your hiring process more efficient.
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.5, delay: 0.3 }}
-            className="flex gap-4"
-          >
-            <button className="px-6 py-3 bg-neutral-900 text-white font-semibold rounded-lg hover:bg-neutral-800 transition-colors">
-              Try it for free
-            </button>
-            <button className="px-6 py-3 text-neutral-700 font-semibold hover:text-neutral-900 transition-colors">
-              Watch Video
-            </button>
-          </motion.div>
-        </div>
-
-        {/* Features Grid */}
-        <div className="relative">
-          {/* Background decorative elements */}
-          <div className="absolute inset-0 overflow-hidden">
-            <div className="absolute top-20 left-1/4 w-32 h-32 bg-gradient-to-br from-primary-200 to-primary-300 rounded-full opacity-20 blur-3xl"></div>
-            <div className="absolute bottom-20 right-1/4 w-40 h-40 bg-gradient-to-br from-accent-200 to-accent-300 rounded-full opacity-20 blur-3xl"></div>
+    <section className="mx-auto max-w-7xl px-4 py-12 text-slate-800">
+      <div className="mb-8 flex flex-col items-start justify-between gap-4 md:flex-row md:items-end md:px-8">
+        <h2 className="max-w-lg text-4xl font-bold md:text-5xl">
+          Grow faster with our
+          <span className="text-slate-400"> all in one solution</span>
+        </h2>
+        <motion.button
+          whileHover={{ scale: 1.05 }}
+          whileTap={{ scale: 0.95 }}
+          className="whitespace-nowrap rounded-lg bg-slate-900 px-4 py-2 font-medium text-white shadow-xl transition-colors hover:bg-slate-700"
+        >
+          Learn more
+        </motion.button>
+      </div>
+      <div className="mb-4 grid grid-cols-12 gap-4">
+        <BounceCard className="col-span-12 md:col-span-4">
+          <CardTitle>Do a thing</CardTitle>
+          <div className="absolute bottom-0 left-4 right-4 top-32 translate-y-8 rounded-t-2xl bg-gradient-to-br from-violet-400 to-indigo-400 p-4 transition-transform duration-[250ms] group-hover:translate-y-4 group-hover:rotate-[2deg]">
+            <span className="block text-center font-semibold text-indigo-50">
+              FEATURE DEMO HERE
+            </span>
           </div>
-
-          <div className="relative grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {features.map((feature, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.5, delay: 0.4 + index * 0.1 }}
-                className="group relative"
-              >
-                {/* Card */}
-                <div className="relative h-full bg-white border border-neutral-200 rounded-3xl p-8 hover:border-neutral-300 transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
-                  {/* Gradient background */}
-                  <div
-                    className={`absolute inset-0 bg-gradient-to-br ${feature.color} opacity-0 group-hover:opacity-5 rounded-3xl transition-opacity duration-300`}
-                  />
-
-                  {/* Icon container */}
-                  <div
-                    className={`inline-flex items-center justify-center w-16 h-16 ${feature.bgColor} rounded-2xl mb-6 group-hover:scale-110 transition-transform duration-300`}
-                  >
-                    <div
-                      className={`w-8 h-8 ${feature.iconBg} rounded-lg flex items-center justify-center text-white text-lg`}
-                    >
-                      {feature.icon}
-                    </div>
-                  </div>
-
-                  {/* Content */}
-                  <h3 className="text-xl font-bold text-neutral-900 mb-3">
-                    {feature.title}
-                  </h3>
-
-                  <p className="text-neutral-600 leading-relaxed">
-                    {feature.subtitle}
-                  </p>
-
-                  {/* Arrow icon */}
-                  <div className="mt-6 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    <div
-                      className={`inline-flex items-center justify-center w-8 h-8 bg-gradient-to-r ${feature.color} rounded-full`}
-                    >
-                      <svg
-                        className="w-4 h-4 text-white"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M7 17l9.2-9.2M17 17V7H7"
-                        />
-                      </svg>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Floating elements */}
-                <div className="absolute -top-2 -right-2 w-4 h-4 bg-gradient-to-br from-primary-400 to-primary-600 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                <div className="absolute -bottom-2 -left-2 w-3 h-3 bg-gradient-to-br from-accent-400 to-accent-600 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-100"></div>
-              </motion.div>
-            ))}
+        </BounceCard>
+        <BounceCard className="col-span-12 md:col-span-8">
+          <CardTitle>Do another thing</CardTitle>
+          <div className="absolute bottom-0 left-4 right-4 top-32 translate-y-8 rounded-t-2xl bg-gradient-to-br from-amber-400 to-orange-400 p-4 transition-transform duration-[250ms] group-hover:translate-y-4 group-hover:rotate-[2deg]">
+            <span className="block text-center font-semibold text-orange-50">
+              FEATURE DEMO HERE
+            </span>
           </div>
-        </div>
-
-        {/* Bottom illustration area */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.5, delay: 0.8 }}
-          className="mt-20 text-center"
-        ></motion.div>
+        </BounceCard>
+      </div>
+      <div className="grid grid-cols-12 gap-4">
+        <BounceCard className="col-span-12 md:col-span-8">
+          <CardTitle>And this too</CardTitle>
+          <div className="absolute bottom-0 left-4 right-4 top-32 translate-y-8 rounded-t-2xl bg-gradient-to-br from-green-400 to-emerald-400 p-4 transition-transform duration-[250ms] group-hover:translate-y-4 group-hover:rotate-[2deg]">
+            <span className="block text-center font-semibold text-emerald-50">
+              FEATURE DEMO HERE
+            </span>
+          </div>
+        </BounceCard>
+        <BounceCard className="col-span-12 md:col-span-4">
+          <CardTitle>And finally this</CardTitle>
+          <div className="absolute bottom-0 left-4 right-4 top-32 translate-y-8 rounded-t-2xl bg-gradient-to-br from-pink-400 to-red-400 p-4 transition-transform duration-[250ms] group-hover:translate-y-4 group-hover:rotate-[2deg]">
+            <span className="block text-center font-semibold text-red-50">
+              FEATURE DEMO HERE
+            </span>
+          </div>
+        </BounceCard>
       </div>
     </section>
   );
-}
+};
+
+const BounceCard = ({ className, children }) => {
+  return (
+    <motion.div
+      whileHover={{ scale: 0.95, rotate: "-1deg" }}
+      className={`group relative min-h-[300px] cursor-pointer overflow-hidden rounded-2xl bg-slate-100 p-8 ${className}`}
+    >
+      {children}
+    </motion.div>
+  );
+};
+
+const CardTitle = ({ children }) => {
+  return (
+    <h3 className="mx-auto text-center text-3xl font-semibold">{children}</h3>
+  );
+};

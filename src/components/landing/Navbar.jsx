@@ -10,7 +10,7 @@ export default function Navbar() {
   const { language, toggleLanguage, t } = useLanguage();
 
   return (
-    <nav className="sticky top-0 z-50 bg-white/90 backdrop-blur-lg border-b border-neutral-200 max-w-5xl mx-auto rounded-b-3xl">
+    <nav className="sticky z-50 bg-white/90 backdrop-blur-lg border-neutral-200 max-w-4xl mx-auto rounded-3xl ">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <div className="flex justify-between h-16">
           {/* Logo */}
@@ -79,7 +79,7 @@ export default function Navbar() {
             </button>
 
             <Link
-              href="/login"
+              href="/api/auth/signin"
               className="hidden md:block text-neutral-600 hover:text-neutral-900 font-medium"
             >
               {t("nav.login")}

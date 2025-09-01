@@ -51,79 +51,86 @@ export default function Hero() {
   };
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-b from-white to-neutral-50">
+    <section className="relative min-h-screen flex flex-col lg:flex-row items-center justify-center overflow-hidden bg-gradient-to-b from-white to-neutral-50">
       {/* Animated gradient background */}
-      <Image src={Background} alt="Background" fill className="absolute  " />
+      <Image
+        src={Background}
+        alt="Background"
+        fill
+        className="absolute lg:left-0 lg:top-0 object-cover contain hidden lg:block"
+      />
 
-      <div className="absolute left-0 top-0 w-full h-auto z-30 pointer-events-auto">
+      <div className="absolute left-0 top-10 w-full h-auto z-30 pointer-events-auto">
         <Navbar />
       </div>
 
-      <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32">
-        <div className="text-center">
-          {/* Trust badge */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-primary-50 to-accent-50 border border-primary-200 mb-8"
-          >
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary-500 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-primary-500"></span>
+      <div className="flex-1 flex-col items-center justify-center md:items-start md:justify-start gap-8 z-20 max-w-7xl px-4 sm:px-6 lg:px-16 py-16 md:py-32 text-center md:text-left">
+        {/* Trust badge */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-primary-50 to-accent-50 border border-primary-200 mb-4"
+        >
+          <span className="relative flex h-2 w-2">
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary-500 opacity-75"></span>
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-primary-500"></span>
+          </span>
+          <span className="text-sm text-primary-700 font-medium">
+            +10,000 {t("hero.users")}
+          </span>
+        </motion.div>
+
+        {/* Main heading */}
+        <motion.h1
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.1 }}
+          className="text-6xl  font-bold text-neutral-900 mb-4 leading-tight max-w-3xl"
+        >
+          {t("hero.title1")}{" "}
+          <span className="relative inline-block">
+            <span className="relative z-10 bg-gradient-to-r from-primary-500 via-accent-500 to-electric-600 bg-clip-text text-transparent">
+              {t("hero.title2")}
             </span>
-            <span className="text-sm text-primary-700 font-medium">
-              +10,000 {t("hero.users")}
-            </span>
-          </motion.div>
+          </span>
+          <br />
+          {t("hero.title3")}
+        </motion.h1>
 
-          {/* Main heading */}
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-5xl sm:text-6xl md:text-7xl font-bold text-neutral-900 mb-6 leading-tight"
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.2 }}
+          className="text-xl sm:text-2xl text-neutral-600  max-w-3xl px-4 md:px-0 italic"
+        >
+          {t("hero.subtitle")}
+        </motion.p>
+      </div>
+
+      {/* Upload area */}
+      <motion.div
+        initial={{ opacity: 0, scale: 0.95 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.5, delay: 0.3 }}
+        className="flex flex-col items-center justify-end max-w-3xl px-4 md:px-24 w-full  h-full mb-10 md:mb-0"
+      >
+        <form onDragEnter={handleDrag} onSubmit={(e) => e.preventDefault()}>
+          <div
+            className={`relative group ${
+              dragActive ? "scale-[1.02]" : ""
+            } transition-all duration-200`}
           >
-            {t("hero.title1")}{" "}
-            <span className="relative inline-block">
-              <span className="relative z-10 bg-gradient-to-r from-primary-500 via-accent-500 to-electric-600 bg-clip-text text-transparent">
-                {t("hero.title2")}
-              </span>
-            </span>
-            <br />
-            {t("hero.title3")}
-          </motion.h1>
+            {/* 3D Card background with gradient and shadows */}
 
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="text-xl sm:text-2xl text-neutral-600 mb-12 max-w-3xl mx-auto"
-          >
-            {t("hero.subtitle")}
-          </motion.p>
-
-          {/* Upload area */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.5, delay: 0.3 }}
-            className="max-w-2xl mx-auto"
-          >
-            <form onDragEnter={handleDrag} onSubmit={(e) => e.preventDefault()}>
-              <div
-                className={`relative group ${
-                  dragActive ? "scale-[1.02]" : ""
-                } transition-all duration-200`}
-              >
-                <div className="absolute inset-0 bg-gradient-to-r from-primary-500 via-accent-500 to-electric-600 rounded-2xl blur-xl opacity-20 group-hover:opacity-30 transition-opacity" />
-
+            {/* Main card container */}
+            <div className=" bg-white rounded-3xl md:shadow-2xl transform transition-all duration-300 hover:scale-105 hover:rotate-1 border border-gray-200 max-w-2xl mx-auto">
+              {/* Inner dashed border */}
+              <div className="m-8 border-2 border-dashed border-purple-300 rounded-2xl">
                 <label
                   htmlFor="file-upload"
-                  className={`relative flex flex-col items-center justify-center w-full h-64 border-2 border-dashed rounded-2xl cursor-pointer transition-all duration-200 ${
-                    dragActive
-                      ? "border-primary-500 bg-primary-50"
-                      : "border-neutral-300 bg-white hover:border-primary-400 hover:bg-neutral-50"
+                  className={`relative flex flex-col items-center justify-center w-full px-16 h-64 cursor-pointer transition-all duration-200 rounded-2xl ${
+                    dragActive ? "bg-purple-50" : "hover:bg-gray-50"
                   }`}
                   onDragEnter={handleDrag}
                   onDragLeave={handleDrag}
@@ -132,43 +139,39 @@ export default function Hero() {
                 >
                   {!file ? (
                     <>
-                      <div className="flex flex-col items-center justify-center pt-5 pb-6">
-                        <svg
-                          className="w-12 h-12 mb-4 text-neutral-400"
-                          fill="none"
-                          stroke="currentColor"
-                          viewBox="0 0 24 24"
-                        >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={1.5}
-                            d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"
-                          />
-                        </svg>
-                        <p className="mb-2 text-lg font-semibold text-neutral-700">
-                          {t("hero.uploadText")}
-                        </p>
-                        <p className="text-sm text-neutral-500">
-                          {t("hero.uploadSupport")}
-                        </p>
-                        <p className="mt-4 text-xs text-neutral-400">
-                          O si prefieres,{" "}
-                          <span className="text-primary-600 font-semibold">
-                            empezamos desde cero
-                          </span>
-                        </p>
+                      <div className="flex flex-col items-center justify-center text-center">
+                        {/* Upload icon with circular background */}
+                        <div className="w-16 h-16 bg-purple-200 rounded-full flex items-center justify-center mb-4 ">
+                          <svg
+                            className="w-8 h-8 text-purple-600"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                          >
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth={2}
+                              d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"
+                            />
+                          </svg>
+                        </div>
+
+                        <h3 className="text-xl font-bold text-gray-900">
+                          Drop your resume here
+                        </h3>
+                        <p className="text-gray-600">or click to browse</p>
                       </div>
                     </>
                   ) : (
                     <div className="flex flex-col items-center justify-center">
                       {isAnalyzing ? (
                         <>
-                          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-500 mb-4"></div>
-                          <p className="text-lg font-semibold text-neutral-700">
+                          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-purple-500 mb-4"></div>
+                          <p className="text-lg font-semibold text-gray-700">
                             {t("hero.uploadingText")}
                           </p>
-                          <p className="text-sm text-neutral-500 mt-2">
+                          <p className="text-sm text-gray-500 mt-2">
                             Encontrando las mejores oportunidades
                           </p>
                         </>
@@ -187,7 +190,7 @@ export default function Hero() {
                               d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
                             />
                           </svg>
-                          <p className="text-lg font-semibold text-neutral-700">
+                          <p className="text-lg font-semibold text-gray-700">
                             {file.name}
                           </p>
                           <p className="text-sm text-green-600 mt-2">
@@ -195,7 +198,7 @@ export default function Hero() {
                           </p>
                           <button
                             onClick={() => setFile(null)}
-                            className="mt-4 text-sm text-primary-600 hover:text-primary-700 font-medium"
+                            className="mt-4 text-sm text-purple-600 hover:text-purple-700 font-medium"
                           >
                             Cambiar archivo
                           </button>
@@ -214,71 +217,90 @@ export default function Hero() {
                   />
                 </label>
               </div>
-            </form>
 
-            {/* CTA Buttons */}
-            <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
-              <button className="group relative px-8 py-4 bg-gradient-to-r from-primary-500 to-accent-500 text-white font-semibold rounded-xl shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-200">
-                <span className="relative z-10">{t("hero.cta")}</span>
-              </button>
+              {/* Features list */}
+              <div className="px-8 pb-6 space-y-3">
+                <div className="flex items-center gap-3">
+                  <div className="w-5 h-5 bg-green-500 rounded-full flex items-center justify-center">
+                    <svg
+                      className="w-3 h-3 text-white"
+                      fill="currentColor"
+                      viewBox="0 0 20 20"
+                    >
+                      <path
+                        fillRule="evenodd"
+                        d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                        clipRule="evenodd"
+                      />
+                    </svg>
+                  </div>
+                  <span className="text-gray-700 font-medium">
+                    Instant AI-powered feedback
+                  </span>
+                </div>
+                <div className="flex items-center gap-3">
+                  <div className="w-5 h-5 bg-green-500 rounded-full flex items-center justify-center">
+                    <svg
+                      className="w-3 h-3 text-white"
+                      fill="currentColor"
+                      viewBox="0 0 20 20"
+                    >
+                      <path
+                        fillRule="evenodd"
+                        d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                        clipRule="evenodd"
+                      />
+                    </svg>
+                  </div>
+                  <span className="text-gray-700 font-medium">
+                    Smart keyword optimization
+                  </span>
+                </div>
+                <div className="flex items-center gap-3">
+                  <div className="w-5 h-5 bg-green-500 rounded-full flex items-center justify-center">
+                    <svg
+                      className="w-3 h-3 text-white"
+                      fill="currentColor"
+                      viewBox="0 0 20 20"
+                    >
+                      <path
+                        fillRule="evenodd"
+                        d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                        clipRule="evenodd"
+                      />
+                    </svg>
+                  </div>
+                  <span className="text-gray-700 font-medium">
+                    ATS compatibility check
+                  </span>
+                </div>
+              </div>
 
-              <button className="px-8 py-4 bg-white border-2 border-neutral-200 text-neutral-700 font-semibold rounded-xl hover:border-primary-300 hover:bg-neutral-50 transition-all duration-200">
-                Ver demo en vivo
-              </button>
+              {/* Scan button */}
+              <div className="px-8 pb-8">
+                <button className="w-full bg-gradient-to-r from-green-500 to-green-600 text-white font-bold py-4 px-6 rounded-xl hover:from-green-600 hover:to-green-700 transition-all duration-200 shadow-lg flex items-center justify-center gap-2">
+                  <svg
+                    className="w-5 h-5"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                  >
+                    <path
+                      fillRule="evenodd"
+                      d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                      clipRule="evenodd"
+                    />
+                  </svg>
+                  Scan My Resume Now
+                </button>
+              </div>
+
+              {/* Floating decorative elements */}
+              <div className="absolute -top-2 -right-2 w-6 h-6 bg-gradient-to-br from-purple-400 to-purple-600 rounded-full opacity-80"></div>
+              <div className="absolute -bottom-2 -left-2 w-4 h-4 bg-gradient-to-br from-pink-400 to-pink-600 rounded-full opacity-80"></div>
             </div>
-
-            {/* Trust indicators */}
-            <div className="mt-8 flex items-center justify-center gap-8 text-sm text-neutral-500">
-              <div className="flex items-center gap-2">
-                <svg
-                  className="w-5 h-5 text-green-500"
-                  fill="currentColor"
-                  viewBox="0 0 20 20"
-                >
-                  <path
-                    fillRule="evenodd"
-                    d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
-                    clipRule="evenodd"
-                  />
-                </svg>
-                <span>{t("hero.guarantee").split(" • ")[0]}</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <svg
-                  className="w-5 h-5 text-green-500"
-                  fill="currentColor"
-                  viewBox="0 0 20 20"
-                >
-                  <path
-                    fillRule="evenodd"
-                    d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
-                    clipRule="evenodd"
-                  />
-                </svg>
-                <span>
-                  {t("hero.stats.avgDays")} {t("hero.stats.avgDaysText")}
-                </span>
-              </div>
-              <div className="flex items-center gap-2">
-                <svg
-                  className="w-5 h-5 text-green-500"
-                  fill="currentColor"
-                  viewBox="0 0 20 20"
-                >
-                  <path
-                    fillRule="evenodd"
-                    d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
-                    clipRule="evenodd"
-                  />
-                </svg>
-                <span>
-                  {t("hero.guarantee").split(" • ")[1] || "Cancel anytime"}
-                </span>
-              </div>
-            </div>
-          </motion.div>
-        </div>
-      </div>
+          </div>
+        </form>
+      </motion.div>
     </section>
   );
 }
