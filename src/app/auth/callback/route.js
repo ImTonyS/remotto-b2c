@@ -6,6 +6,18 @@ export async function GET(request) {
   const requestUrl = new URL(request.url);
   const code = requestUrl.searchParams.get("code");
   const next = requestUrl.searchParams.get("next") ?? "/dashboard";
+  const error = requestUrl.searchParams.get("error");
+  const errorDescription = requestUrl.searchParams.get("error_description");
+
+  // Log para debugging
+  console.log("Auth callback received:", { code, error, errorDescription });
+
+  if (error) {
+    console.error("OAuth error:", error, errorDescription);
+    return NextResponse.redirect(
+      new URL(`/?error=${error}&error_description=${errorDescription}`, request.url)
+    );
+  }
 
   if (code) {
     const cookieStore = await cookies();
@@ -22,7 +34,8 @@ export async function GET(request) {
               cookiesToSet.forEach(({ name, value, options }) =>
                 cookieStore.set(name, value, options)
               );
-            } catch {
+            } catch (error) {
+              console.error("Cookie setting error:", error);
               // The `setAll` method was called from a Server Component.
               // This can be ignored if you have middleware refreshing
               // user sessions.
@@ -32,15 +45,30 @@ export async function GET(request) {
       }
     );
 
-    const { error } = await supabase.auth.exchangeCodeForSession(code);
+    try {
+      const { data, error: sessionError } = await supabase.auth.exchangeCodeForSession(code);
+      
+      if (sessionError) {
+        console.error("Session exchange error:", sessionError);
+        return NextResponse.redirect(
+          new URL(`/?error=session_error&message=${sessionError.message}`, request.url)
+        );
+      }
 
-    if (!error) {
-      return NextResponse.redirect(new URL(next, request.url));
+      if (data?.session) {
+        console.log("Session created successfully");
+        return NextResponse.redirect(new URL(next, request.url));
+      }
+    } catch (err) {
+      console.error("Unexpected error during auth:", err);
+      return NextResponse.redirect(
+        new URL(`/?error=unexpected_error&message=${err.message}`, request.url)
+      );
     }
   }
 
   // Return the user to an error page with error details
   return NextResponse.redirect(
-    new URL("/?error=auth_callback_error", request.url)
+    new URL("/?error=auth_callback_error&message=No code provided", request.url)
   );
 }

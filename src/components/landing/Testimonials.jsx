@@ -1,40 +1,44 @@
 export default function Testimonials() {
   return (
-    <div className="bg-gray-50 pt-12 sm:pt-16">
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
+    <section className="bg-white py-16 sm:py-24 relative">
+      {/* Grid background with very low opacity */}
+      <div
+        className="absolute inset-0 opacity-10"
+        style={{
+          backgroundImage: `
+            linear-gradient(to right, #000 1px, transparent 1px),
+            linear-gradient(to bottom, #000 1px, transparent 1px)
+          `,
+          backgroundSize: "120px 130px",
+        }}
+      />
+
+      <div className="mx-auto max-w-7xl px-6 lg:px-8 relative">
         <div className="mx-auto max-w-4xl text-center">
-          <h2 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
-            Trusted by developers from over 80 planets
-          </h2>
-          <p className="mt-3 text-xl text-gray-500 sm:mt-4">
-            Lorem ipsum dolor, sit amet consectetur adipisicing elit.
-            Repellendus repellat laudantium.
-          </p>
-        </div>
-      </div>
-      <div className="mt-10 bg-white pb-12 sm:pb-16">
-        <div className="relative">
-          <div className="absolute inset-0 h-1/2 bg-gray-50" />
-          <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
-            <div className="mx-auto max-w-4xl grid grid-cols-2 space-x-12">
-              <div className="bg-white p-4 rounded-lg shadow-md">
-                <p className="text-gray-600">
-                  "I've been using this platform for a few months now, and it's
-                  been a game-changer for my job search. The AI tools are
-                  amazing!"
-                </p>
-              </div>
-              <div className="bg-white p-4 rounded-lg shadow-md">
-                <p className="text-gray-600">
-                  "I've been using this platform for a few months now, and it's
-                  been a game-changer for my job search. The AI tools are
-                  amazing!"
+          <div className="p-8 sm:p-12 mb-12">
+            <blockquote className="text-2xl sm:text-3xl font-bold text-neutral-900 mb-12">
+              "In just <span className="text-blue-600">2 weeks</span> we hired{" "}
+              <span className="text-blue-600">4 backend engineers</span>.{" "}
+              <span className="text-blue-600">Massive savings</span>.
+              <span className="text-blue-600"> Zero headaches</span>."
+            </blockquote>
+            <div className="flex flex-row items-center justify-center gap-4">
+              <div className="text-center flex gap-4">
+                <p className="font-semibold text-neutral-900">Brenda Chavez</p>
+
+                <p className="text-gray-600 font-medium">
+                  GigWorld Talent Solution
                 </p>
               </div>
             </div>
           </div>
+
+          <p className="text-lg text-neutral-600 max-w-3xl mx-auto">
+            Trusted by fast-growing SaaS, fintech, and U.S. startups who move
+            fast and can't afford delays.
+          </p>
         </div>
       </div>
-    </div>
+    </section>
   );
 }

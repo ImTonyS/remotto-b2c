@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { createClient } from "@/lib/supabase-client";
+import { getAuthCallbackUrl } from "@/lib/auth-config";
 
 export default function LoginForm() {
   const [email, setEmail] = useState("");
@@ -14,10 +15,13 @@ export default function LoginForm() {
 
     try {
       const supabase = createClient();
+      const callbackUrl = getAuthCallbackUrl();
+      console.log("Magic link callback URL:", callbackUrl);
+      
       const { error } = await supabase.auth.signInWithOtp({
         email,
         options: {
-          emailRedirectTo: `${window.location.origin}/auth/callback`,
+          emailRedirectTo: callbackUrl,
         },
       });
 
@@ -39,10 +43,17 @@ export default function LoginForm() {
 
     try {
       const supabase = createClient();
+      const callbackUrl = getAuthCallbackUrl();
+      console.log("Google OAuth callback URL:", callbackUrl);
+      
       const { error } = await supabase.auth.signInWithOAuth({
         provider: "google",
         options: {
-          redirectTo: `${window.location.origin}/auth/callback`,
+          redirectTo: callbackUrl,
+          queryParams: {
+            access_type: 'offline',
+            prompt: 'consent',
+          },
         },
       });
 
@@ -53,6 +64,7 @@ export default function LoginForm() {
       // Google redirige automáticamente, no necesitamos manejar el éxito aquí
     } catch (error) {
       console.error("Error:", error);
+      alert("Error inesperado: " + error.message);
     } finally {
       setLoading(false);
     }

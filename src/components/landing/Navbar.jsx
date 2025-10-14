@@ -10,87 +10,70 @@ export default function Navbar() {
   const { language, toggleLanguage, t } = useLanguage();
 
   return (
-    <nav className="sticky z-50 bg-white/90 backdrop-blur-lg border-neutral-200 max-w-4xl mx-auto rounded-3xl ">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        <div className="flex justify-between h-16">
+    <nav className="sticky z-50 bg-white/95 backdrop-blur-sm border-b border-neutral-100 w-full">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex justify-between items-center h-16">
           {/* Logo */}
           <div className="flex items-center">
-            <Link href="/" className="flex items-center gap-2">
+            <Link href="/" className="flex items-center">
               <Image
                 src={Logo}
-                alt="Remotto"
-                width={100}
-                height={100}
-                className="rounded-lg"
+                alt="Servicity"
+                width={120}
+                height={32}
+                className="h-8 w-auto"
               />
             </Link>
           </div>
 
           {/* Desktop menu */}
-          <div className="flex items-center gap-8">
+          <div className="hidden md:flex items-center space-x-8">
             {/* Navigation links */}
             <Link
-              href="/product"
-              className="hidden md:block text-neutral-600 hover:text-neutral-900 font-medium"
+              href="/integrations"
+              className="text-neutral-600 hover:text-neutral-900 font-medium text-sm transition-colors"
             >
-              {t("nav.product")}
-            </Link>
-            <Link
-              href="/pricing"
-              className="hidden md:block text-neutral-600 hover:text-neutral-900 font-medium"
-            >
-              {t("nav.pricing")}
+              Integrations
             </Link>
             <Link
               href="/resources"
-              className="hidden md:block text-neutral-600 hover:text-neutral-900 font-medium"
+              className="text-neutral-600 hover:text-neutral-900 font-medium text-sm transition-colors"
             >
-              {t("nav.resources")}
+              Resources
             </Link>
             <Link
-              href="/about"
-              className="hidden md:block text-neutral-600 hover:text-neutral-900 font-medium"
+              href="/pricing"
+              className="text-neutral-600 hover:text-neutral-900 font-medium text-sm transition-colors"
             >
-              {t("nav.about")}
+              Pricing
+            </Link>
+            <Link
+              href="/company"
+              className="text-neutral-600 hover:text-neutral-900 font-medium text-sm transition-colors"
+            >
+              Company
             </Link>
           </div>
 
-          {/* Language switcher and CTA buttons */}
-          <div className="flex items-center gap-4">
-            {/* Language switcher */}
-            <button
-              onClick={toggleLanguage}
-              className="flex items-center gap-1 px-3 py-1.5 text-neutral-600 hover:text-neutral-900 font-medium border border-neutral-200 rounded-lg hover:border-neutral-300 transition-colors"
-            >
-              <svg
-                className="w-4 h-4"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"
-                />
-              </svg>
-              <span className="text-sm">{language === "en" ? "EN" : "ES"}</span>
-            </button>
-
+          {/* Right side buttons */}
+          <div className="flex items-center space-x-4">
+            {/* Login */}
             <Link
-              href="/api/auth/signin"
-              className="hidden md:block text-neutral-600 hover:text-neutral-900 font-medium"
+              href="/login"
+              className="text-neutral-600 hover:text-neutral-900 font-medium text-sm transition-colors"
             >
-              {t("nav.login")}
+              Log in
             </Link>
+
+            {/* Request Demo Button */}
             <Link
-              href="/signup"
-              className="px-6 py-2 bg-gradient-to-r from-primary-500 to-accent-500 text-white font-semibold rounded-xl hover:shadow-lg transform hover:-translate-y-0.5 transition-all duration-200"
+              href="/demo"
+              className="bg-blue-600 hover:bg-blue-700 text-white font-medium text-sm px-4 py-2 rounded-lg transition-colors"
             >
-              {t("nav.getStarted")}
+              Request Demo
             </Link>
           </div>
+          {/* Mobile menu button */}
         </div>
       </div>
     </nav>

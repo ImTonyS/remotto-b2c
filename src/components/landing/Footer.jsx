@@ -7,7 +7,9 @@ import Image from "next/image";
 export default function Footer() {
   const currentYear = new Date().getFullYear();
 
+  // Footer navigation links organized by categories
   const footerLinks = {
+    // Product-related links
     producto: [
       { name: "CV Roast", href: "/roast" },
       { name: "CV Review", href: "/review" },
@@ -15,6 +17,7 @@ export default function Footer() {
       { name: "CV Builder", href: "/builder" },
       { name: "Pricing", href: "/pricing" },
     ],
+    // Resources and educational content
     recursos: [
       { name: "Blog", href: "/blog" },
       { name: "Plantillas CV", href: "/templates" },
@@ -22,6 +25,7 @@ export default function Footer() {
       { name: "Casos de éxito", href: "/success-stories" },
       { name: "API", href: "/api" },
     ],
+    // Company information
     empresa: [
       { name: "Sobre nosotros", href: "/about" },
       { name: "Carreras", href: "/careers" },
@@ -29,6 +33,7 @@ export default function Footer() {
       { name: "Partners", href: "/partners" },
       { name: "Prensa", href: "/press" },
     ],
+    // Legal and compliance links
     legal: [
       { name: "Privacidad", href: "/privacy" },
       { name: "Términos", href: "/terms" },
@@ -40,16 +45,17 @@ export default function Footer() {
   return (
     <footer className="bg-neutral-950 text-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        {/* Top section */}
+        {/* Top section with brand and navigation links */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-8 mb-8">
-          {/* Brand */}
+          {/* Brand section with logo and description */}
           <div className="lg:col-span-2 flex flex-col gap-4">
             <Image src={Logo} alt="Logo" width={100} height={100} />
             <p className="text-neutral-400">
-              La plataforma que te consigue trabajo mientras tú duermes.
+              The platform that gets you hired while you sleep.
             </p>
-            {/* Social links */}
+            {/* Social media links */}
             <div className="flex gap-4">
+              {/* Twitter/X link */}
               <a
                 href="#"
                 className="text-neutral-400 hover:text-white transition-colors"
@@ -62,6 +68,7 @@ export default function Footer() {
                   <path d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.713v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84" />
                 </svg>
               </a>
+              {/* GitHub link */}
               <a
                 href="#"
                 className="text-neutral-400 hover:text-white transition-colors"
@@ -78,6 +85,7 @@ export default function Footer() {
                   />
                 </svg>
               </a>
+              {/* Instagram link */}
               <a
                 href="#"
                 className="text-neutral-400 hover:text-white transition-colors"
@@ -94,6 +102,7 @@ export default function Footer() {
                   />
                 </svg>
               </a>
+              {/* LinkedIn link */}
               <a
                 href="#"
                 className="text-neutral-400 hover:text-white transition-colors"
@@ -108,79 +117,16 @@ export default function Footer() {
               </a>
             </div>
           </div>
-
-          {/* Links */}
-          <div>
-            <h4 className="font-semibold text-white mb-4">Producto</h4>
-            <ul className="space-y-2">
-              {footerLinks.producto.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-neutral-400 hover:text-white transition-colors text-sm"
-                  >
-                    {link.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="font-semibold text-white mb-4">Recursos</h4>
-            <ul className="space-y-2">
-              {footerLinks.recursos.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-neutral-400 hover:text-white transition-colors text-sm"
-                  >
-                    {link.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="font-semibold text-white mb-4">Empresa</h4>
-            <ul className="space-y-2">
-              {footerLinks.empresa.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-neutral-400 hover:text-white transition-colors text-sm"
-                  >
-                    {link.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="font-semibold text-white mb-4">Legal</h4>
-            <ul className="space-y-2">
-              {footerLinks.legal.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-neutral-400 hover:text-white transition-colors text-sm"
-                  >
-                    {link.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
         </div>
 
-        {/* Bottom section */}
+        {/* Bottom section with copyright and additional links */}
         <div className="pt-8 border-t border-neutral-800">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
+            {/* Copyright notice */}
             <p className="text-sm text-neutral-400">
               © {currentYear} Remotto AI. Todos los derechos reservados.
             </p>
+            {/* Additional utility links */}
             <div className="flex items-center gap-6 text-sm text-neutral-400">
               <Link
                 href="/sitemap"
@@ -194,6 +140,7 @@ export default function Footer() {
               >
                 Accesibilidad
               </Link>
+              {/* Language selector button */}
               <button className="flex items-center gap-1 hover:text-white transition-colors">
                 <svg
                   className="w-4 h-4"
@@ -205,7 +152,7 @@ export default function Footer() {
                     strokeLinecap="round"
                     strokeLinejoin="round"
                     strokeWidth={2}
-                    d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"
+                    d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"
                   />
                 </svg>
                 Español
