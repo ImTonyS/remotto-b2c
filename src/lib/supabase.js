@@ -3,14 +3,30 @@ import { createClient } from "@supabase/supabase-js";
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
-export const supabase = createClient(supabaseUrl, supabaseAnonKey);
+// Only create client if environment variables are available
+export const supabase =
+  supabaseUrl && supabaseAnonKey
+    ? createClient(supabaseUrl, supabaseAnonKey)
+    : null;
 
 export const auth = {
   signInWithMagicLink: async (email) => {
+    if (!supabase) {
+      throw new Error(
+        "Supabase client not initialized. Please check your environment variables."
+      );
+    }
+
+    const redirectUrl =
+      process.env.NEXT_PUBLIC_REDIRECT_URL ||
+      (typeof window !== "undefined"
+        ? `${window.location.origin}/auth/callback`
+        : "");
+
     const { data, error } = await supabase.auth.signInWithOtp({
       email,
       options: {
-        emailRedirectTo: process.env.NEXT_PUBLIC_REDIRECT_URL || `${window.location.origin}/auth/callback`,
+        emailRedirectTo: redirectUrl,
       },
     });
 
@@ -18,10 +34,22 @@ export const auth = {
   },
 
   signInWithGoogle: async () => {
+    if (!supabase) {
+      throw new Error(
+        "Supabase client not initialized. Please check your environment variables."
+      );
+    }
+
+    const redirectUrl =
+      process.env.NEXT_PUBLIC_REDIRECT_URL ||
+      (typeof window !== "undefined"
+        ? `${window.location.origin}/auth/callback`
+        : "");
+
     const { data, error } = await supabase.auth.signInWithOAuth({
       provider: "google",
       options: {
-        redirectTo: process.env.NEXT_PUBLIC_REDIRECT_URL || `${window.location.origin}/auth/callback`,
+        redirectTo: redirectUrl,
       },
     });
 
@@ -29,6 +57,11 @@ export const auth = {
   },
 
   getSession: async () => {
+    if (!supabase) {
+      throw new Error(
+        "Supabase client not initialized. Please check your environment variables."
+      );
+    }
     const {
       data: { session },
     } = await supabase.auth.getSession();
@@ -36,6 +69,11 @@ export const auth = {
   },
 
   getUser: async () => {
+    if (!supabase) {
+      throw new Error(
+        "Supabase client not initialized. Please check your environment variables."
+      );
+    }
     const {
       data: { user },
     } = await supabase.auth.getUser();
@@ -43,17 +81,34 @@ export const auth = {
   },
 
   signOut: async () => {
+    if (!supabase) {
+      throw new Error(
+        "Supabase client not initialized. Please check your environment variables."
+      );
+    }
     const { error } = await supabase.auth.signOut();
     if (error) throw error;
   },
 
   onAuthStateChange: (callback) => {
+    if (!supabase) {
+      throw new Error(
+        "Supabase client not initialized. Please check your environment variables."
+      );
+    }
     supabase.auth.onAuthStateChange(callback);
   },
 };
 
 export const db = {
-  from: (table) => supabase.from(table),
+  from: (table) => {
+    if (!supabase) {
+      throw new Error(
+        "Supabase client not initialized. Please check your environment variables."
+      );
+    }
+    return supabase.from(table);
+  },
 
   upsertProfile: async (user, profileData) => {
     const { data, error } = await supabase.from("profiles").upsert({
