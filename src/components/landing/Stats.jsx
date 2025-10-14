@@ -41,16 +41,7 @@ export default function Stats() {
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-50 border border-red-200 mb-8"
-          >
-            <span className="flex items-center gap-2 text-md font-medium text-red-600 tracking-wide">
-              <span className="text-sm">THE PROBLEM</span>
-            </span>
-          </motion.div>
+          
           <motion.h2
             ref={ref}
             initial={{ opacity: 0, y: 20 }}

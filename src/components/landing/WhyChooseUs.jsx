@@ -2,7 +2,7 @@ export default function WhyChooseUs() {
   const benefits = [
     {
       icon: "⏱️",
-      title: "Time-to-hire: 12–15 days",
+      title: "Time-to-hire: 15 days",
       description:
         "Stop losing thousands in delays. Get pre-vetted, interview-ready candidates delivered in record time.",
     },

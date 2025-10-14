@@ -24,10 +24,10 @@ export default function Testimonials() {
             </blockquote>
             <div className="flex flex-row items-center justify-center gap-4">
               <div className="text-center flex gap-4">
-                <p className="font-semibold text-neutral-900">Brenda Chavez</p>
+                <p className="font-semibold text-neutral-900">Robert Méndez</p>
 
                 <p className="text-gray-600 font-medium">
-                  GigWorld Talent Solution
+                  Alpes RH
                 </p>
               </div>
             </div>

@@ -60,16 +60,7 @@ export default function Solution() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center mb-16">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 mb-8"
-          >
-            <span className="text-md font-medium text-blue-600 tracking-wide">
-              THE SOLUTION
-            </span>
-          </motion.div>
+         
           <motion.h2
             ref={ref}
             initial={{ opacity: 0, y: 20 }}
@@ -148,7 +139,7 @@ export default function Solution() {
             rel="noopener noreferrer"
             className="inline-block px-8 py-4 bg-gradient-to-r from-blue-600 to-blue-500 text-white font-semibold rounded-xl shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-200"
           >
-            📞 Schedule your FREE 15-min Demo Now
+            📞 Schedule your FREE 30-min Demo Now
           </a>
           <p className="mt-4 text-sm text-neutral-500">
             No credit card required • Cancel anytime

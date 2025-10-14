@@ -18,7 +18,7 @@ export default function Hero() {
           className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 mb-8"
         >
           <span className="text-md font-medium text-blue-600 tracking-wide">
-            Only 5 Onboarding Spots Left This Week!
+            Only 3 Onboarding Spots Left This Week!
           </span>
         </motion.div>
 
